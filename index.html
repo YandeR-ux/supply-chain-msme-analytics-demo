@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SupplyLens MSME | Supply Chain Analytics for Growing Businesses</title>
+  <meta name="description" content="A sample open-source supply chain analytics website for MSME businesses with dashboards, inventory, procurement, vendor and fulfilment insights." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="SupplyLens home">
+        <span class="brand-mark">SL</span>
+        <span>SupplyLens <strong>MSME</strong></span>
+      </a>
+      <button class="mobile-toggle" aria-label="Open menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+      <div class="nav-links">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a class="phone" href="tel:+910000000000">+91 00000 00000</a>
+        <a class="btn btn-orange" href="#contact">Start free demo</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-shape one"></div>
+      <div class="hero-shape two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Supply chain control tower for MSMEs</span>
+          <h1>Know what to buy, where stock is stuck, and which orders need attention.</h1>
+          <p class="hero-subtitle">A Biz Analyst-inspired sample website for manufacturers, distributors and traders who want practical supply chain analytics without enterprise complexity.</p>
+          <div class="hero-points" aria-label="Key benefits">
+            <div><span>✓</span> Live inventory & stockout alerts</div>
+            <div><span>✓</span> Vendor lead-time and purchase tracking</div>
+            <div><span>✓</span> Cash blocked in slow-moving stock</div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-orange btn-lg" href="#dashboard">View sample dashboard</a>
+            <a class="btn btn-blue btn-lg" href="#how"><span class="play">▶</span> How it works</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Mobile analytics preview">
+          <div class="person-card">
+            <div class="avatar">👩🏽‍💼</div>
+            <div>
+              <strong>Owner view</strong>
+              <p>Daily supply health at 9:00 AM</p>
+            </div>
+          </div>
+          <div class="phone-mock">
+            <div class="phone-top"></div>
+            <div class="phone-screen">
+              <p class="mini-label">Today’s supply health</p>
+              <h3>₹18.6L</h3>
+              <span class="mini-muted">Inventory value at risk</span>
+              <canvas id="miniChart" aria-label="Mini supply health chart"></canvas>
+              <div class="mini-kpis">
+                <span><b>94%</b> OTIF</span>
+                <span><b>7</b> Stockouts</span>
+              </div>
+            </div>
+          </div>
+          <div class="floating-alert">⚠ Reorder steel coils in 3 days</div>
+        </div>
+      </div>
+      <div class="integration-strip">Connects with Tally exports, Excel/CSV, Google Sheets, ERPs and marketplace order files</div>
+    </section>
+
+    <section class="trust-band">
+      <div class="container trust-grid">
+        <div><strong>Sample 200K+</strong><span>transactions analysed</span></div>
+        <div><strong>32%</strong><span>lower stockout risk</span></div>
+        <div><strong>18 days</strong><span>cash conversion improvement</span></div>
+        <div><strong>100%</strong><span>open-source demo stack</span></div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section dashboard-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow blue">Sample dashboard</span>
+          <h2>Supply chain analytics made owner-friendly</h2>
+          <p>Dummy data for a sample MSME business: procurement, inventory, vendor reliability, dispatch and working-capital metrics.</p>
+        </div>
+
+        <div class="dashboard-shell">
+          <aside class="side-panel">
+            <div class="side-logo">SL</div>
+            <a class="active">Overview</a>
+            <a>Inventory</a>
+            <a>Procurement</a>
+            <a>Vendors</a>
+            <a>Orders</a>
+            <a>Cash Cycle</a>
+          </aside>
+          <div class="analytics-panel">
+            <div class="panel-top">
+              <div>
+                <p class="mini-label">North Star KPI</p>
+                <h3>Supply Health Score</h3>
+              </div>
+              <span class="live-pill">● Live sample data</span>
+            </div>
+            <div class="kpi-grid">
+              <article class="kpi-card"><span>On-time in-full</span><strong>94.2%</strong><em>+4.8% vs last month</em></article>
+              <article class="kpi-card"><span>Inventory at risk</span><strong>₹18.6L</strong><em>Slow / excess stock</em></article>
+              <article class="kpi-card"><span>Avg supplier lead time</span><strong>8.4 days</strong><em>-1.2 days improved</em></article>
+              <article class="kpi-card"><span>Pending dispatches</span><strong>128</strong><em>22 urgent orders</em></article>
+            </div>
+            <div class="chart-grid">
+              <article class="chart-card large">
+                <div class="card-title"><h4>Demand vs Inventory Trend</h4><span>6 months</span></div>
+                <canvas id="demandInventoryChart"></canvas>
+              </article>
+              <article class="chart-card">
+                <div class="card-title"><h4>Stock Risk Mix</h4><span>SKU health</span></div>
+                <canvas id="stockRiskChart"></canvas>
+              </article>
+              <article class="chart-card">
+                <div class="card-title"><h4>Vendor Scorecard</h4><span>Top suppliers</span></div>
+                <canvas id="vendorChart"></canvas>
+              </article>
+              <article class="chart-card large">
+                <div class="card-title"><h4>Purchase Spend by Category</h4><span>₹ Lakhs</span></div>
+                <canvas id="purchaseChart"></canvas>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section features-section">
+      <div class="container">
+        <div class="section-heading narrow">
+          <span class="eyebrow blue">Why MSMEs choose SupplyLens</span>
+          <h2>Everyday decisions, not complicated BI jargon</h2>
+        </div>
+        <div class="feature-list">
+          <article class="feature-row">
+            <div class="feature-image inventory-art"><canvas id="turnoverChart"></canvas></div>
+            <div class="feature-copy">
+              <h3>Stay connected to stock. Always.</h3>
+              <p>No dependency on manual Excel follow-ups. Track reorder points, slow moving inventory, ageing and location-wise stock value.</p>
+              <ul><li>SKU-level stockout prediction</li><li>Dead stock and excess stock alerts</li><li>Warehouse and branch comparisons</li></ul>
+            </div>
+          </article>
+          <article class="feature-row reverse">
+            <div class="feature-image supplier-art"><canvas id="leadTimeChart"></canvas></div>
+            <div class="feature-copy">
+              <h3>Follow up with suppliers faster</h3>
+              <p>See vendor reliability, late purchase orders, quality rejection trends and expected arrival dates in one simple view.</p>
+              <ul><li>Lead-time trend by vendor</li><li>Automated pending PO reminders</li><li>Purchase price variance by material</li></ul>
+            </div>
+          </article>
+          <article class="feature-row">
+            <div class="feature-image dispatch-art"><canvas id="dispatchChart"></canvas></div>
+            <div class="feature-copy">
+              <h3>Improve order fulfilment and cash flow</h3>
+              <p>Prioritise dispatches, reduce partial shipments and identify where working capital is blocked in the supply chain.</p>
+              <ul><li>Customer order ageing</li><li>OTIF and backorder analytics</li><li>Cash conversion cycle monitoring</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section how-section">
+      <div class="container">
+        <div class="section-heading narrow light">
+          <span class="eyebrow">How it works</span>
+          <h2>Connect. Clean. Analyse. Act.</h2>
+          <p>Designed as a sample open-source website; the same structure can later be connected to your real data warehouse or ERP exports.</p>
+        </div>
+        <div class="steps">
+          <article><span>01</span><h3>Connect data</h3><p>Upload CSV/Excel exports from Tally, ERP, purchase systems, marketplace orders or Google Sheets.</p></article>
+          <article><span>02</span><h3>Prepare metrics</h3><p>Map items, vendors, warehouses and order statuses into clean supply chain KPIs.</p></article>
+          <article><span>03</span><h3>Get alerts</h3><p>Send reorder, delay, excess stock and dispatch alerts to founders, store teams and procurement managers.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reports-section">
+      <div class="container">
+        <div class="section-heading narrow">
+          <span class="eyebrow blue">More reports to love</span>
+          <h2>Built for practical MSME operations</h2>
+        </div>
+        <div class="report-grid">
+          <article><span>📦</span><h4>Inventory Ageing</h4><p>Find SKUs older than 90 days and release working capital.</p></article>
+          <article><span>🚚</span><h4>Dispatch Tracker</h4><p>Track pending, packed, shipped and delivered orders.</p></article>
+          <article><span>🏭</span><h4>Production Readiness</h4><p>Check raw material availability against open production orders.</p></article>
+          <article><span>🤝</span><h4>Vendor Ledger</h4><p>Compare lead time, fill rate, defects and purchase value.</p></article>
+          <article><span>💰</span><h4>Working Capital</h4><p>Measure cash blocked in inventory and receivables risk.</p></article>
+          <article><span>📍</span><h4>Location View</h4><p>Compare branches, warehouses and service areas.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing-band">
+      <div class="container pricing-grid">
+        <div>
+          <span class="eyebrow">Choose a plan</span>
+          <h2>Start with a simple founder dashboard</h2>
+          <p>Sample pricing section inspired by SaaS landing pages. Replace with your real offer later.</p>
+        </div>
+        <div class="price-card">
+          <span>Starter MSME</span>
+          <h3>₹0 <small>/ demo</small></h3>
+          <ul><li>Sample supply dashboard</li><li>4 chart modules</li><li>CSV-ready architecture</li><li>Open-source static website</li></ul>
+          <a class="btn btn-orange btn-lg" href="#contact">Request access</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="cta-section">
+      <div class="container cta-card">
+        <div>
+          <h2>Ready to build your MSME supply chain BI tool?</h2>
+          <p>This sample website is ready to adapt with real data, user login, founder bots and subagent workflows.</p>
+        </div>
+        <a class="btn btn-orange btn-lg" href="mailto:founders@example.com">Contact founders</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><strong>SupplyLens MSME</strong><p>Open-source sample website for supply chain analytics dashboards.</p></div>
+      <div><strong>Product</strong><a href="#dashboard">Dashboard</a><a href="#features">Reports</a><a href="#pricing">Pricing</a></div>
+      <div><strong>Company</strong><a href="#how">How it works</a><a href="#contact">Contact</a><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a></div>
+      <div><strong>Stack</strong><p>HTML, CSS, JavaScript and Chart.js. Sample data only.</p></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
